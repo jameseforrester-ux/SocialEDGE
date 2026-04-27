@@ -1,0 +1,20 @@
+[Unit]
+Description=Social Media & Polymarket Monitor Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/social_monitor_bot
+ExecStart=/opt/social_monitor_bot/venv/bin/python bot.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# Keep logs clean
+SyslogIdentifier=social-monitor-bot
+
+[Install]
+WantedBy=multi-user.target
